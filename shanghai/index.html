@@ -340,6 +340,12 @@ dialog#pinModal::backdrop{overflow:hidden;overscroll-behavior:contain;background
   #navToggle,#pinsToggle{padding:5px 9px;font-size:11px}
 }
 </style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1b2631">
+<style>#ctrl a.hub-btn{width:42px;height:42px;border-radius:12px;border:1px solid rgba(27,38,49,.12);background:rgba(255,255,255,.96);box-shadow:0 2px 8px rgba(15,23,42,.18);font-size:18px;text-decoration:none;display:flex;align-items:center;justify-content:center;color:#1b2631}#ctrl a.hub-btn:hover{background:#fff}</style>
 </head>
 <body>
 <div id="map">
@@ -510,7 +516,7 @@ dialog#pinModal::backdrop{overflow:hidden;overscroll-behavior:contain;background
   <button id="lyT" aria-expanded="false">☰ Layers ▾</button>
 </div>
 
-<div id="ctrl">
+<div id="ctrl"><a href="../" class="hub-btn" title="All China Maps" aria-label="Back to All Maps">🗺️</a>
   <button id="zin" aria-label="Zoom in">+</button>
   <button id="zout" aria-label="Zoom out">−</button>
   <button id="fit" class="s" aria-label="Fit Shanghai" title="Fit full Shanghai">⤢</button>
@@ -3005,6 +3011,13 @@ addEventListener("resize", render);
 
 // Start centered cleanly on Shanghai!
 fit();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

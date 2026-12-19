@@ -154,13 +154,125 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 .near-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;background:var(--surface-soft);border-radius:10px;cursor:pointer;font-size:12.5px}
 .near-row:hover{background:#e9e4d9}
 
+#card .act.savepin{background:#fdecea;color:var(--red);border-color:rgba(192,57,43,.22)}
+#card .act.savepin:hover{background:#fadbd8}
+
+/* ===== Saved Pin Points (Notes, Tags & Flag Colors) ===== */
+#pinsToggle{border:none;background:var(--red);color:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 2px 7px rgba(192,57,43,.3);display:inline-flex;align-items:center;gap:4px;flex:none;transition:background .15s}
+#pinsToggle:hover{background:#a32f23}
+#pinsToggle.on{background:var(--ink);box-shadow:0 2px 7px rgba(0,0,0,.2)}
+#pinsToggle .pcnt{background:rgba(255,255,255,.24);border-radius:999px;padding:1px 6px;font-size:10.5px;font-weight:800}
+#map.pin-drop{cursor:crosshair!important}
+
+#pinsPanel{position:absolute;top:210px;left:10px;z-index:10;width:min(390px,calc(100vw - 20px));max-height:calc(100vh - 305px);background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);display:none;flex-direction:column;overflow:hidden}
+#pinsPanel.open{display:flex}
+.pins-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border);background:#f8f9fa}
+.pins-hd-l{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800}
+.pins-hd-r{display:flex;align-items:center;gap:6px}
+#pinDropBtn{border:none;background:var(--red);color:#fff;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+#pinDropBtn:hover{background:#a32f23}
+#pinDropBtn.on{background:var(--ink)}
+#pinsClose{border:none;background:rgba(27,38,49,.08);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px;color:var(--ink)}
+#pinsClose:hover{background:rgba(27,38,49,.16)}
+
+.pins-filters{padding:9px 11px;border-bottom:1px solid var(--border);background:#fff;display:flex;flex-direction:column;gap:7px}
+.pins-search{display:flex;align-items:center;background:#f1f3f4;border:1.5px solid transparent;border-radius:10px;padding:2px 8px}
+.pins-search:focus-within{background:#fff;border-color:#1a73e8;box-shadow:0 0 0 2px rgba(26,115,232,.14)}
+.pins-search input{flex:1;min-width:0;border:none;background:transparent;font:inherit;font-size:12.5px;color:var(--ink);outline:none;padding:5px 0}
+.pins-cfilt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pins-cfilt .lbl{font-size:11px;font-weight:700;color:var(--muted);margin-right:2px}
+.cf-dot{width:20px;height:20px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;transition:transform .12s,box-shadow .12s}
+.cf-dot:hover{transform:scale(1.12)}
+.cf-dot.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink);transform:scale(1.08)}
+.cf-dot.all{background:#f1f3f4;color:var(--ink);font-size:10px;font-weight:800;width:auto;padding:0 7px;border-radius:999px;border:1px solid rgba(27,38,49,.16)}
+.cf-dot.all.on{background:var(--ink);color:#fff;box-shadow:none}
+.pins-tfilt{display:flex;gap:5px;flex-wrap:wrap}
+.tf-chip{border:1px solid rgba(27,38,49,.14);background:#f8f9fa;color:var(--ink);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer}
+.tf-chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+#pinsBody{overflow-y:auto;padding:8px 10px 10px;flex:1;min-height:0}
+.pin-drop-bar{background:#fdecea;color:#a32f23;font-size:12px;font-weight:700;padding:8px 10px;border-radius:10px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pin-drop-bar button{border:none;background:var(--red);color:#fff;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;cursor:pointer;flex:none}
+.pin-empty{text-align:center;padding:18px 12px;color:var(--muted);font-size:12.5px;line-height:1.5}
+.pin-empty b{color:var(--ink)}
+.pin-item{display:flex;gap:9px;padding:9px 10px;border:1.5px solid var(--border);border-radius:12px;background:#fff;margin-bottom:7px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.pin-item:hover,.pin-item.on{border-color:var(--red);box-shadow:0 3px 10px rgba(192,57,43,.13)}
+.pin-flag-ic{width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;font-size:14px;margin-top:1px}
+.pin-info{min-width:0;flex:1}
+.pin-info .pn{font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin-info .pnote{font-size:11.5px;color:#4a5568;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+.pin-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.pin-tag{background:var(--surface-soft);color:#3d4852;border-radius:999px;padding:2px 7px;font-size:10.5px;font-weight:700}
+.pin-row-acts{display:flex;flex-direction:column;gap:4px;flex:none}
+.pin-row-acts button{border:1px solid var(--border);background:#f8f9fa;color:var(--ink);border-radius:7px;width:26px;height:26px;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pin-row-acts button:hover{background:#e8f0fe;border-color:#1a73e8}
+
+.pins-ft{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--border);background:#f8f9fa}
+.pins-ft button{flex:1;border:1px solid rgba(27,38,49,.14);background:#fff;color:var(--ink);border-radius:9px;padding:6px 8px;font-size:11.5px;font-weight:700;cursor:pointer}
+.pins-ft button:hover{background:#eef1f4}
+
+.pin-note-box{background:#faf8f3;border-left:4px solid var(--red);border-radius:8px;padding:9px 11px;margin-top:9px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+
+/* Native Modal Dialog for Saving / Editing Pins */
+dialog#pinModal{border:none;border-radius:18px;padding:0;width:min(440px,calc(100vw - 24px));max-height:min(88vh,680px);background:#fff;color:var(--ink);box-shadow:0 20px 56px rgba(15,23,42,.35);overflow:hidden}
+dialog#pinModal[open]{display:flex;flex-direction:column}
+dialog#pinModal:modal{overscroll-behavior:contain}
+dialog#pinModal::backdrop{overflow:hidden;overscroll-behavior:contain;background:rgba(15,23,42,.44);backdrop-filter:blur(2px)}
+.pm-hd{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--border);background:#f8f9fa}
+.pm-hd h1{margin:0;font-size:16.5px;font-weight:800}
+.pm-x{border:none;background:rgba(27,38,49,.08);width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer;color:var(--ink)}
+.pm-x:hover{background:rgba(27,38,49,.16)}
+.pm-body{padding:14px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+.pm-loc{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface-soft);border-radius:10px;padding:7px 10px;font-size:12px;color:#4a5568}
+.pm-loc button{border:1px solid rgba(27,38,49,.15);background:#fff;color:var(--ink);border-radius:8px;padding:4px 9px;font-size:11.5px;font-weight:700;cursor:pointer;flex:none}
+.pm-loc button:hover{background:#e8f0fe;border-color:#1a73e8;color:#1a73e8}
+.pm-f{display:flex;flex-direction:column;gap:4px}
+.pm-f label,.pm-f legend{font-size:12px;font-weight:800;color:var(--ink);padding:0}
+.pm-f fieldset{border:none;padding:0;margin:0}
+.pm-inp,.pm-ta{border:1.5px solid rgba(27,38,49,.18);border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px;color:var(--ink);background:#fff;outline:none;width:100%}
+.pm-inp:focus,.pm-ta:focus{border-color:#1a73e8;box-shadow:0 0 0 2px rgba(26,115,232,.15)}
+.pm-ta{field-sizing:content;height:auto;width:100%;min-block-size:3lh;max-block-size:10lh;line-height:1.45;resize:vertical}
+.pm-inp:is(:user-invalid,.user-invalid-fallback){border-color:#d93025;background:#fce8e6}
+.pm-err{display:none;font-size:12px;color:#d93025;font-weight:600;margin-top:2px}
+.pm-inp:is(:user-invalid,.user-invalid-fallback) + .pm-err{display:block}
+.pm-colors{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pm-copt{position:relative;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:5px 9px 5px 6px;border-radius:999px;border:1.5px solid rgba(27,38,49,.14);background:#fff;font-size:11.5px;font-weight:700}
+.pm-copt input{position:absolute;opacity:0;width:1px;height:1px}
+.pm-copt .sw{width:16px;height:16px;border-radius:50%;display:inline-block;border:1.5px solid rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.pm-copt:has(input:checked){border-color:var(--ink);background:var(--surface-soft);box-shadow:0 0 0 1px var(--ink)}
+.pm-copt:has(input:focus-visible){outline:2px solid #1a73e8;outline-offset:2px}
+.pm-tchips{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.pm-tchip{border:1px solid rgba(27,38,49,.15);background:#f8f9fa;color:var(--ink);border-radius:999px;padding:4px 9px;font-size:11.5px;font-weight:700;cursor:pointer}
+.pm-tchip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pm-tadd{display:flex;gap:6px;margin-top:6px}
+.pm-tadd input{flex:1;min-width:0}
+.pm-tadd button{border:1px solid rgba(27,38,49,.16);background:#f1f3f4;color:var(--ink);border-radius:10px;padding:0 12px;font-size:12px;font-weight:700;cursor:pointer}
+.pm-tadd button:hover{background:#e2e6ea}
+.pm-active-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.pm-atag{display:inline-flex;align-items:center;gap:4px;background:#e8f0fe;color:#1557b0;border-radius:999px;padding:3px 8px;font-size:11.5px;font-weight:700}
+.pm-atag button{border:none;background:transparent;color:#1557b0;cursor:pointer;font-size:12px;padding:0 1px;line-height:1;font-weight:800}
+.pm-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 16px;border-top:1px solid var(--border);background:#f8f9fa}
+.pm-ft-r{display:flex;gap:7px;margin-left:auto}
+.pm-btn{border:1px solid rgba(27,38,49,.16);background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.pm-btn:hover{background:#f1f3f4}
+.pm-btn.pri{background:var(--red);color:#fff;border-color:var(--red)}
+.pm-btn.pri:hover{background:#a32f23}
+.pm-btn.del{background:#fdecea;color:var(--red);border-color:rgba(192,57,43,.25)}
+
 @media (max-width:600px){
   #hud{max-width:calc(100vw - 122px)}
   .brand-card h1{font-size:16px}
   .brand-sub{display:none}
   #dirBtn{padding:8px 11px;font-size:12px}
+  #pinsToggle{padding:5px 9px;font-size:11px}
 }
 </style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1b2631">
+<style>#ctrl a.hub-btn{width:42px;height:42px;border-radius:12px;border:1px solid rgba(27,38,49,.12);background:rgba(255,255,255,.96);box-shadow:0 2px 8px rgba(15,23,42,.18);font-size:18px;text-decoration:none;display:flex;align-items:center;justify-content:center;color:#1b2631}#ctrl a.hub-btn:hover{background:#fff}</style>
 </head>
 <body>
 <div id="map">
@@ -182,14 +294,15 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
     <g id="src"></g>
     <g id="pinG"></g>
     <g id="mk"></g>
+    <g id="pinsG"></g>
   </svg>
 </div>
 
 <div id="hud">
   <div class="brand-card">
-    <div class="brand-row">
+    <div class="brand-row" style="align-items:center">
       <h1>Guangzhou <span>广州市</span></h1>
-      <span class="brand-sub">Sourcing &amp; City Atlas · right-click to pin</span>
+      <button type="button" id="pinsToggle" aria-expanded="false" aria-controls="pinsPanel">📌 Pins</button>
     </div>
     <form id="searchForm" role="search" autocomplete="off">
       <label for="searchInput" class="sr-only">Search Guangzhou wholesale markets, products, metro stations, or districts</label>
@@ -204,6 +317,74 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
   <div class="pill-scroll scroller" id="srcFilterBar" aria-label="Sourcing category filter"></div>
 </div>
 
+<aside id="pinsPanel" aria-label="My saved pins">
+  <div class="pins-hd">
+    <div class="pins-hd-l">📌 My Saved Pins <span id="pinsTotal" style="font-size:12px;color:#5f6b76;font-weight:700">(0)</span></div>
+    <div class="pins-hd-r">
+      <button type="button" id="pinDropBtn">+ Drop Pin</button>
+      <button type="button" id="pinsClose" aria-label="Close saved pins">✕</button>
+    </div>
+  </div>
+  <div class="pins-filters">
+    <div class="pins-search">
+      <label for="pinSearch" class="sr-only">Search saved pins</label>
+      <input id="pinSearch" type="search" placeholder="Search saved pins, notes, tags...">
+    </div>
+    <div class="pins-cfilt" id="pinColorFilt" aria-label="Filter by flag color"></div>
+    <div class="pins-tfilt" id="pinTagFilt" aria-label="Filter by tag"></div>
+  </div>
+  <div id="pinsBody" class="scroller"></div>
+  <div class="pins-ft">
+    <button type="button" id="pinsExport">⬇ Export JSON</button>
+    <button type="button" id="pinsImportBtn">⬆ Import JSON</button>
+    <input type="file" id="pinsImportFile" accept=".json,application/json" hidden>
+  </div>
+</aside>
+
+<dialog id="pinModal" closedby="any" aria-labelledby="pinModalTitle">
+  <div class="pm-hd">
+    <h1 id="pinModalTitle">Save Pin Point</h1>
+    <button type="button" class="pm-x" id="pmClose" aria-label="Close">✕</button>
+  </div>
+  <form id="pinForm" class="pm-body scroller" novalidate>
+    <div class="pm-loc">
+      <span id="pmCoordTxt">23.13000° N, 113.28000° E</span>
+      <button type="button" id="pmRepick">🎯 Pick on map</button>
+    </div>
+    <div class="pm-f">
+      <label for="pinName">Pin title *</label>
+      <input id="pinName" class="pm-inp" type="text" required maxlength="80" placeholder="e.g. Baima Booth #312, Canton Fair Gate, Hotel..." autofocus data-error="pinNameErr" aria-invalid="false">
+      <div id="pinNameErr" class="pm-err"><span role="img" aria-label="Error">❌</span> Please enter a title for this pin.</div>
+    </div>
+    <div class="pm-f">
+      <fieldset>
+        <legend>Flag color</legend>
+        <div class="pm-colors" id="pmColors"></div>
+      </fieldset>
+    </div>
+    <div class="pm-f">
+      <label for="pinTagInput">Tags</label>
+      <div class="pm-tchips" id="pmPresetTags"></div>
+      <div class="pm-tadd">
+        <input id="pinTagInput" class="pm-inp" type="text" maxlength="28" placeholder="Add custom tag (press Enter)...">
+        <button type="button" id="pinTagAdd">+ Add</button>
+      </div>
+      <div class="pm-active-tags" id="pmActiveTags"></div>
+    </div>
+    <div class="pm-f">
+      <label for="pinNote">Note</label>
+      <textarea id="pinNote" class="pm-ta scroller" placeholder="Address, floor/booth #, supplier contact, opening hours, reminders..."></textarea>
+    </div>
+  </form>
+  <div class="pm-ft">
+    <button type="button" class="pm-btn del" id="pmDelete" style="display:none">🗑️ Delete</button>
+    <div class="pm-ft-r">
+      <button type="button" class="pm-btn" id="pmCancel">Cancel</button>
+      <button type="submit" form="pinForm" class="pm-btn pri" id="pmSave">📌 Save Pin</button>
+    </div>
+  </div>
+</dialog>
+
 <button id="dirBtn" aria-expanded="false" aria-controls="dirPanel">📦 Sourcing &amp; Lists ▾</button>
 <aside id="dirPanel" aria-label="Guangzhou Sourcing and City Directory">
   <div id="dirTabs" class="scroller" role="tablist"></div>
@@ -212,23 +393,24 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 
 <div id="layers" class="col">
   <div id="layerList" class="scroller">
-    <button id="lSrc" class="ly"><i style="border-color:#E91E63;background:#fde4ec;border-radius:50%"></i>Sourcing &amp; wholesale (49)</button>
-    <button id="lOut" class="ly"><i style="border-color:#1b2631;background:#fff"></i>GBA Sourcing Belt (arrows)</button>
-    <button id="lTrn" class="ly"><i style="border-color:#1b2631;background:#1b2631"></i>Trains, airport &amp; HK ferry</button>
+    <button id="lPins" class="ly"><i style="border-color:#d93025;background:#d93025"></i>My saved pins</button>
+    <button id="lSrc" class="ly off"><i style="border-color:#E91E63;background:#fde4ec;border-radius:50%"></i>Sourcing &amp; wholesale (49)</button>
+    <button id="lOut" class="ly off"><i style="border-color:#1b2631;background:#fff"></i>GBA Sourcing Belt (arrows)</button>
+    <button id="lTrn" class="ly off"><i style="border-color:#1b2631;background:#1b2631"></i>Trains, airport &amp; HK ferry</button>
     <button id="lMetro" class="ly"><i style="border-color:#008C95;background:#fff;border-radius:50%"></i>Metro, APM &amp; trams</button>
-    <button id="lFerry" class="ly"><i style="border-color:#00838f;background:#d9f3f5"></i>Pearl River Water Buses</button>
-    <button id="lExp" class="ly"><i style="border-color:#e67e22;background:#fff;border-radius:50%"></i>Explore the city</button>
-    <button id="lCul" class="ly"><i style="border-color:#B7950B;background:#fff"></i>Libraries &amp; museums</button>
+    <button id="lFerry" class="ly off"><i style="border-color:#00838f;background:#d9f3f5"></i>Pearl River Water Buses</button>
+    <button id="lExp" class="ly off"><i style="border-color:#e67e22;background:#fff;border-radius:50%"></i>Explore the city</button>
+    <button id="lCul" class="ly off"><i style="border-color:#B7950B;background:#fff"></i>Libraries &amp; museums</button>
     <button id="lBus" class="ly off"><i style="border-color:#16a085;background:#fff"></i>Bus &amp; BRT network</button>
-    <button id="lDist" class="ly"><i style="border-color:#1F618D;background:rgba(31,97,141,.22)"></i>11 Districts</button>
+    <button id="lDist" class="ly off"><i style="border-color:#1F618D;background:rgba(31,97,141,.22)"></i>11 Districts</button>
     <button id="lBound" class="ly"><i></i>City boundary</button>
-    <button id="lMask" class="ly"><i style="border-color:#aaa;background:#eee"></i>Dim outside Guangzhou</button>
+    <button id="lMask" class="ly off"><i style="border-color:#aaa;background:#eee"></i>Dim outside Guangzhou</button>
   </div>
   <button id="pinBtn" title="Drop a custom pin anywhere to see 1/3/5 km rings, nearest metro & nearest sourcing markets">📍 Drop My Pin</button>
   <button id="lyT" aria-expanded="false">☰ Layers ▾</button>
 </div>
 
-<div id="ctrl">
+<div id="ctrl"><a href="../" class="hub-btn" title="All China Maps" aria-label="Back to All Maps">🗺️</a>
   <button id="zin" aria-label="Zoom in">+</button>
   <button id="zout" aria-label="Zoom out">−</button>
   <button id="fit" class="s" aria-label="Fit Guangzhou" title="Fit full Guangzhou">⤢</button>
@@ -313,7 +495,7 @@ const BASES = {
   sat:{name:"Satellite",url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",sub:"",max:18,attr:"Imagery © Esri, Maxar, Earthstar",gcj:false},
   amap:{name:"高德 中文",url:"https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}",sub:"1234",max:18,attr:"© 高德地图 AutoNavi",gcj:true}
 };
-let base = "amap_en";
+let base = "light";
 
 const PRESETS = [
   {name:"Full Guangzhou", fn:()=>fit()},
@@ -393,8 +575,8 @@ function checkFail(){
 }
 
 // ========== LAYER, SOURCING FILTER & SELECTION STATE ==========
-let showB=true, showM=true, showD=true, showT=true, showFerry=true, showBus=false;
-let showTrn=true, showCul=true, showExp=true, showSrc=true, showOut=true;
+let showB=true, showM=false, showD=false, showT=true, showFerry=false, showBus=false;
+let showTrn=false, showCul=false, showExp=false, showSrc=false, showOut=false;
 let srcCatFilter=null; // null = all sourcing categories, or 'f','b','j','c','t','h','e','l'
 let pinMode=false, userPin=null;
 let selDist=null, selLine=null, selSt=null, selFerry=null, selBus=null, selBS=null;
@@ -806,14 +988,15 @@ function distPill(lng,lat){
   const txt=km<1?`${Math.round(km*1000)} m from pin`:`${km.toFixed(1)} km from pin`;
   return `<span class="dist-pill">📏 ${txt}</span>`;
 }
-function actionBar(cnText,lng,lat,extra=""){
+function actionBar(cnText,lng,lat,extra="",hideSave=false){
   const[gl,ga]=w2g(lng,lat);
   const qName=encodeURIComponent(cnText||"Guangzhou");
   const amapUrl=`https://uri.amap.com/marker?position=${gl.toFixed(6)},${ga.toFixed(6)}&name=${qName}`;
   const appleUrl=`https://maps.apple.com/?ll=${lat.toFixed(6)},${lng.toFixed(6)}&q=${qName}`;
   const gmapsUrl=`https://www.google.com/maps/search/?api=1&query=${lat.toFixed(6)},${lng.toFixed(6)}`;
   return `<div class="acts">`+
-    (cnText?`<button class="act" data-copy="${esc(cnText)}">📋 Copy 中文</button>`:"")+
+    (!hideSave?`<button type="button" class="act savepin" data-savepin="${esc(cnText||"")}" data-ll="${lng},${lat}">📌 Save pin</button>`:"")+
+    (cnText&&!hideSave?`<button class="act" data-copy="${esc(cnText)}">📋 Copy 中文</button>`:"")+
     `<a class="act" href="${amapUrl}" target="_blank" rel="noopener">🧭 Amap</a>`+
     `<a class="act" href="${appleUrl}" target="_blank" rel="noopener">🗺 Apple Maps</a>`+
     `<a class="act" href="${gmapsUrl}" target="_blank" rel="noopener">🌐 Google</a>`+
@@ -829,6 +1012,14 @@ function openCard(html){
       const txt=btn.dataset.copy;
       if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>toast("Copied: "+txt));
       else toast(txt);
+    };
+  });
+  $("cb").querySelectorAll("[data-savepin]").forEach(btn=>{
+    btn.onclick=()=>{
+      const [lng,lat]=btn.dataset.ll.split(",").map(Number);
+      const h2=$("cb").querySelector("h2");
+      const label=h2 ? h2.textContent.trim() : btn.dataset.savepin;
+      if(window._GUANGZHOU_PINS) window._GUANGZHOU_PINS.openModal({lng, lat, name:label});
     };
   });
 }
@@ -998,6 +1189,7 @@ function openOut(idx, doFit){
 
 // ========== INTERACTIVE DROP MY PIN ==========
 function setPinMode(on){
+  if(on && window._GUANGZHOU_PINS) window._GUANGZHOU_PINS.setPinDropMode(false);
   pinMode=on;
   map.classList.toggle("pin-mode",on);
   $("pinBtn").classList.toggle("active",on);
@@ -1072,12 +1264,13 @@ function renderSearch(q){
   sClr.classList.toggle("show", term.length>0);
   if(!term){ sRes.classList.remove("open"); sHits=[]; sAct=-1; return; }
   const scored=[];
-  for(const item of SEARCH_IDX){
+  const pinItems=window._GUANGZHOU_PINS ? window._GUANGZHOU_PINS.getSearchItems() : [];
+  for(const item of [...pinItems, ...SEARCH_IDX]){
     const idx=item.q.indexOf(term);
     if(idx===-1) continue;
     const isSrc=item.b==="Source"||item.b==="GBA ↗";
     const score=(item.t.toLowerCase().startsWith(term)||item.s.toLowerCase().startsWith(term))?0:(isSrc?1:(idx<15?2:3));
-    scored.push([score, item]);
+    scored.push([item._pin ? score - 0.5 : score, item]);
   }
   scored.sort((a,b)=>a[0]-b[0]);
   sHits=scored.slice(0,20).map(x=>x[1]);
@@ -1228,6 +1421,7 @@ function segDist(px,py,x1,y1,x2,y2){
 }
 
 function onTap(sx,sy){
+  if(window._pinsHandleTap && window._pinsHandleTap(sx,sy)) return;
   if(pinMode){
     const[lng,lat]=fromScreen(sx,sy);
     dropPinAt(lng,lat);
@@ -1468,6 +1662,8 @@ renderSrcFilterBar();
 
 addEventListener("keydown", e=>{
   if(e.key==="Escape"){
+    if($("pinModal") && $("pinModal").open) return;
+    if(window._GUANGZHOU_PINS && window._GUANGZHOU_PINS.handleEscape()) return;
     if(pinMode) setPinMode(false);
     else if($("card").classList.contains("open")) closeCard();
     else if($("dirPanel").classList.contains("open")) toggleDir(false);
@@ -1475,7 +1671,345 @@ addEventListener("keydown", e=>{
 });
 addEventListener("resize", render);
 
+// ========== SAVED PIN POINTS (NOTES, TAGS & FLAG COLORS) ==========
+(function(){
+  const STORAGE_KEY = "guangzhou_map_saved_pins_v1";
+  const FLAG_COLORS = [
+    {hex:"#d93025", name:"Red"},{hex:"#e67e22", name:"Orange"},{hex:"#d4a017", name:"Gold"},{hex:"#188038", name:"Green"},
+    {hex:"#1a73e8", name:"Blue"},{hex:"#8e44ad", name:"Purple"},{hex:"#e91e63", name:"Pink"},{hex:"#2c3e50", name:"Slate"}
+  ];
+  const PRESET_TAGS = ["⭐ Favorite","🍜 Food","🏭 Sourcing","🏠 Stay","🎓 Study / Work","🏯 Sightseeing","🛍️ Shopping","📝 To-Do"];
+
+  let pins=[], showPins=true, pinsOpen=false, pinDropMode=false, repickPending=false, selPinId=null;
+  let filterColor="", filterTag="", filterQuery="";
+  let draft={id:null, lng:113.28, lat:23.13, name:"", color:FLAG_COLORS[0].hex, tags:[], note:""};
+
+  function loadPins(){
+    try{
+      const raw=localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      const arr=JSON.parse(raw);
+      if(Array.isArray(arr)){
+        pins=arr.filter(p=>p&&typeof p.lat==="number"&&typeof p.lng==="number"&&typeof p.name==="string").map(p=>({
+          id:String(p.id||("p_"+Date.now()+"_"+Math.random().toString(36).slice(2,6))),
+          name:p.name.slice(0,80), lng:p.lng, lat:p.lat,
+          color:FLAG_COLORS.some(c=>c.hex===p.color)?p.color:FLAG_COLORS[0].hex,
+          tags:Array.isArray(p.tags)?[...new Set(p.tags.map(t=>String(t).trim()).filter(Boolean))].slice(0,12):[],
+          note:String(p.note||"").slice(0,2000),
+          createdAt:p.createdAt||Date.now(), updatedAt:p.updatedAt||Date.now()
+        }));
+      }
+    }catch(_){}
+  }
+  function savePins(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(pins)); }catch(_){}
+    updateCounts(); renderFilters(); renderPinList(); render();
+  }
+  function updateCounts(){
+    const n=pins.length;
+    $("pinsTotal").textContent=`(${n})`;
+    $("pinsToggle").innerHTML=pinsOpen?"✕ Pins":(n?`📌 Pins <span class="pcnt">${n}</span>`:"📌 Pins");
+  }
+  function syncPinsPos(){
+    const hud=$("hud"); if(!hud) return;
+    const top=Math.round(hud.getBoundingClientRect().bottom+8);
+    $("pinsPanel").style.top=top+"px";
+    $("pinsPanel").style.maxHeight=Math.max(220, H()-top-102)+"px";
+  }
+  function setPinsOpen(open){
+    pinsOpen=open;
+    if(open) syncPinsPos();
+    $("pinsPanel").classList.toggle("open", open);
+    $("pinsToggle").classList.toggle("on", open);
+    $("pinsToggle").setAttribute("aria-expanded", String(open));
+    if(!open) setPinDropMode(false);
+    updateCounts();
+    if(open){ renderFilters(); renderPinList(); }
+  }
+  addEventListener("resize", ()=>{ if(pinsOpen) syncPinsPos(); });
+  $("pinsToggle").onclick=()=>setPinsOpen(!pinsOpen);
+  $("pinsClose").onclick=()=>setPinsOpen(false);
+
+  function setPinDropMode(on, isRepick=false){
+    if(on && pinMode) setPinMode(false);
+    pinDropMode=on; repickPending=on&&isRepick;
+    map.classList.toggle("pin-drop", on);
+    $("pinDropBtn").classList.toggle("on", on);
+    $("pinDropBtn").textContent=on?"Cancel Drop":"+ Drop Pin";
+    renderPinList();
+    if(on) toast(isRepick?"Tap anywhere on the map to move this pin":"Tap anywhere on the map to place a saved pin");
+  }
+  $("pinDropBtn").onclick=()=>setPinDropMode(!pinDropMode, false);
+  $("lPins").onclick=()=>{
+    showPins=!showPins; $("lPins").classList.toggle("off", !showPins);
+    if(!showPins && selPinId){ selPinId=null; closeCard(); }
+    render();
+  };
+
+  $("pmColors").innerHTML=FLAG_COLORS.map((c,i)=>`<label class="pm-copt"><input type="radio" name="pinColor" value="${c.hex}"${i===0?" checked":""}><span class="sw" style="background:${c.hex}"></span>${c.name}</label>`).join("");
+  $("pmColors").addEventListener("change", e=>{ if(e.target.name==="pinColor") draft.color=e.target.value; });
+
+  function renderModalTags(){
+    $("pmPresetTags").innerHTML=PRESET_TAGS.map(t=>`<button type="button" class="pm-tchip${draft.tags.includes(t)?" on":""}" data-ptag="${esc(t)}">${esc(t)}</button>`).join("");
+    $("pmPresetTags").querySelectorAll("[data-ptag]").forEach(b=>b.onclick=()=>{
+      const t=b.dataset.ptag;
+      if(draft.tags.includes(t)) draft.tags=draft.tags.filter(x=>x!==t);
+      else if(draft.tags.length<12) draft.tags.push(t);
+      renderModalTags();
+    });
+    $("pmActiveTags").innerHTML=draft.tags.length?draft.tags.map((t,i)=>`<span class="pm-atag">${esc(t)}<button type="button" data-rtag="${i}" aria-label="Remove tag ${esc(t)}">×</button></span>`).join(""):"";
+    $("pmActiveTags").querySelectorAll("[data-rtag]").forEach(b=>b.onclick=()=>{ draft.tags.splice(+b.dataset.rtag,1); renderModalTags(); });
+  }
+  function addCustomTag(){
+    const inp=$("pinTagInput"), parts=inp.value.split(",").map(s=>s.trim()).filter(Boolean);
+    if(!parts.length) return;
+    for(const t of parts) if(!draft.tags.includes(t)&&draft.tags.length<12) draft.tags.push(t.slice(0,28));
+    inp.value=""; renderModalTags();
+  }
+  $("pinTagAdd").onclick=addCustomTag;
+  $("pinTagInput").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); if(e.isComposing||e.keyCode===229) return; addCustomTag(); }});
+
+  const pinNameEl=$("pinName"), supportsUserInvalid=CSS.supports("selector(:user-invalid)");
+  function syncNameValidity(forceShow){
+    const valid=pinNameEl.value.trim().length>0;
+    pinNameEl.setCustomValidity(valid?"":"Please enter a title for this pin.");
+    const showErr=!valid&&(forceShow||(supportsUserInvalid?pinNameEl.matches(":user-invalid"):pinNameEl.classList.contains("user-invalid-fallback")));
+    if(!supportsUserInvalid&&forceShow) pinNameEl.classList.toggle("user-invalid-fallback",!valid);
+    else if(!supportsUserInvalid&&valid) pinNameEl.classList.remove("user-invalid-fallback");
+    pinNameEl.setAttribute("aria-invalid", showErr?"true":"false");
+    if(showErr) pinNameEl.setAttribute("aria-describedby","pinNameErr"); else pinNameEl.removeAttribute("aria-describedby");
+    return valid;
+  }
+  pinNameEl.addEventListener("blur", ()=>{ if(!supportsUserInvalid) pinNameEl.classList.toggle("user-invalid-fallback",pinNameEl.value.trim().length===0); syncNameValidity(false); });
+  pinNameEl.addEventListener("input", ()=>syncNameValidity(false));
+
+  const pinModal=$("pinModal");
+  if(!("closedBy" in HTMLDialogElement.prototype)){
+    const outside=e=>{ const r=pinModal.getBoundingClientRect(); return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom; };
+    let pressedOut=false;
+    pinModal.addEventListener("pointerdown", e=>{ pressedOut=outside(e); });
+    pinModal.addEventListener("pointerup", e=>{ if(pressedOut&&outside(e)) pinModal.close(""); });
+  }
+  pinModal.addEventListener("close", ()=>{ pinModal.returnValue=""; });
+  $("pmClose").onclick=()=>pinModal.close("cancel");
+  $("pmCancel").onclick=()=>pinModal.close("cancel");
+
+  function updateModalCoordText(){
+    const d=findDistrict(draft.lng, draft.lat);
+    $("pmCoordTxt").textContent=`${draft.lat.toFixed(5)}° N, ${draft.lng.toFixed(5)}° E · ${d?`${d.en} (${d.cn})`:"Guangzhou area"}`;
+  }
+  function openModal(opts){
+    const existing=opts.id?pins.find(p=>p.id===opts.id):null;
+    if(existing){
+      draft={id:existing.id, lng:existing.lng, lat:existing.lat, name:existing.name, color:existing.color, tags:[...existing.tags], note:existing.note};
+      $("pinModalTitle").textContent="Edit Saved Pin"; $("pmSave").textContent="💾 Update Pin";
+      $("pmDelete").style.display=""; $("pmDelete").dataset.confirm=""; $("pmDelete").textContent="🗑️ Delete";
+    }else{
+      draft={id:null, lng:opts.lng??cLng, lat:opts.lat??cLat, name:opts.name||"", color:opts.color||FLAG_COLORS[0].hex, tags:Array.isArray(opts.tags)?[...opts.tags]:[], note:opts.note||""};
+      $("pinModalTitle").textContent="Save Pin Point"; $("pmSave").textContent="📌 Save Pin"; $("pmDelete").style.display="none";
+    }
+    $("pinForm").reset();
+    pinNameEl.value=draft.name; pinNameEl.setCustomValidity(""); pinNameEl.classList.remove("user-invalid-fallback");
+    pinNameEl.setAttribute("aria-invalid","false"); pinNameEl.removeAttribute("aria-describedby");
+    $("pinNote").value=draft.note; $("pinTagInput").value="";
+    const rad=$("pmColors").querySelector(`input[value="${draft.color}"]`); if(rad) rad.checked=true;
+    renderModalTags(); updateModalCoordText();
+    if(!pinModal.open) pinModal.showModal();
+  }
+  $("pmRepick").onclick=()=>{ draft.name=pinNameEl.value; draft.note=$("pinNote").value; pinModal.close("repick"); setPinsOpen(true); setPinDropMode(true,true); };
+  $("pmDelete").onclick=()=>{
+    const b=$("pmDelete");
+    if(!b.dataset.confirm){ b.dataset.confirm="1"; b.textContent="Confirm delete?"; return; }
+    pins=pins.filter(p=>p.id!==draft.id);
+    if(selPinId===draft.id){ selPinId=null; closeCard(); }
+    pinModal.close("delete"); savePins(); toast("Saved pin deleted");
+  };
+  $("pinForm").addEventListener("submit", e=>{
+    e.preventDefault();
+    if(!syncNameValidity(true)){ pinNameEl.focus(); return; }
+    if($("pinTagInput").value.trim()) addCustomTag();
+    const now=Date.now(), cleanName=pinNameEl.value.trim().slice(0,80), cleanNote=$("pinNote").value.trim().slice(0,2000);
+    let savedPin, isEdit=false;
+    if(draft.id){
+      const idx=pins.findIndex(p=>p.id===draft.id);
+      if(idx>=0){ pins[idx]={...pins[idx], name:cleanName, lng:draft.lng, lat:draft.lat, color:draft.color, tags:[...draft.tags], note:cleanNote, updatedAt:now}; savedPin=pins[idx]; isEdit=true; }
+    }
+    if(!savedPin){
+      savedPin={id:"p_"+now+"_"+Math.random().toString(36).slice(2,6), name:cleanName, lng:draft.lng, lat:draft.lat, color:draft.color, tags:[...draft.tags], note:cleanNote, createdAt:now, updatedAt:now};
+      pins.unshift(savedPin);
+    }
+    if(!showPins){ showPins=true; $("lPins").classList.remove("off"); }
+    pinModal.close("save"); savePins(); showSavedPinCard(savedPin.id, false);
+    toast(isEdit?"Pin updated":"Pin saved");
+  });
+
+  function renderFilters(){
+    const usedColors=new Set(pins.map(p=>p.color));
+    let ch=`<span class="lbl">Flag:</span><button type="button" class="cf-dot all${filterColor===""?" on":""}" data-fc="">All</button>`;
+    FLAG_COLORS.forEach(c=>{
+      if(pins.length&&!usedColors.has(c.hex)&&filterColor!==c.hex) return;
+      ch+=`<button type="button" class="cf-dot${filterColor===c.hex?" on":""}" style="background:${c.hex}" title="${c.name}" aria-label="Filter ${c.name} flags" data-fc="${c.hex}"></button>`;
+    });
+    $("pinColorFilt").innerHTML=ch;
+    $("pinColorFilt").querySelectorAll("[data-fc]").forEach(b=>b.onclick=()=>{ filterColor=b.dataset.fc; renderFilters(); renderPinList(); render(); });
+    const tagCounts=new Map();
+    pins.forEach(p=>p.tags.forEach(t=>tagCounts.set(t,(tagCounts.get(t)||0)+1)));
+    if(!tagCounts.size){ $("pinTagFilt").innerHTML=""; }
+    else{
+      let th=`<button type="button" class="tf-chip${filterTag===""?" on":""}" data-ft="">All tags</button>`;
+      [...tagCounts.entries()].sort((a,b)=>b[1]-a[1]).forEach(([t,cnt])=>{ th+=`<button type="button" class="tf-chip${filterTag===t?" on":""}" data-ft="${esc(t)}">${esc(t)} (${cnt})</button>`; });
+      $("pinTagFilt").innerHTML=th;
+      $("pinTagFilt").querySelectorAll("[data-ft]").forEach(b=>b.onclick=()=>{ filterTag=b.dataset.ft; renderFilters(); renderPinList(); render(); });
+    }
+  }
+  function getFilteredPins(){
+    const q=filterQuery.trim().toLowerCase();
+    return pins.filter(p=>{
+      if(filterColor&&p.color!==filterColor) return false;
+      if(filterTag&&!p.tags.includes(filterTag)) return false;
+      if(q&&!(p.name+" "+p.note+" "+p.tags.join(" ")).toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+  $("pinSearch").addEventListener("input", e=>{ filterQuery=e.target.value; renderPinList(); render(); });
+
+  function renderPinList(){
+    const el=$("pinsBody"); let h="";
+    if(pinDropMode) h+=`<div class="pin-drop-bar"><span>🎯 Tap anywhere on the map to ${repickPending?"move this pin":"drop a new pin"}</span><button type="button" id="pinDropCancel">Cancel</button></div>`;
+    const list=getFilteredPins();
+    if(!pins.length) h+=`<div class="pin-empty">No saved pins yet.<br><br>Click <b>+ Drop Pin</b> above, or open any market, station, or custom pin card and press <b>📌 Save pin</b> — with your own <b>note</b>, <b>tags</b>, and <b>flag color</b>.</div>`;
+    else if(!list.length) h+=`<div class="pin-empty">No saved pins match your current filter. <button type="button" id="pinClearFilt" style="border:none;background:transparent;color:#1a73e8;font-weight:700;cursor:pointer;text-decoration:underline">Clear filters</button></div>`;
+    else{
+      h+=list.map(p=>{
+        const on=selPinId===p.id;
+        const tagsHtml=p.tags.length?`<div class="pin-tags">${p.tags.map(t=>`<span class="pin-tag">${esc(t)}</span>`).join("")}</div>`:"";
+        return `<div class="pin-item${on?" on":""}" data-pid="${esc(p.id)}"><div class="pin-flag-ic" style="background:${p.color}" aria-hidden="true">⚑</div><div class="pin-info"><div class="pn">${esc(p.name)}</div>${p.note?`<div class="pnote">${esc(p.note)}</div>`:""}${tagsHtml}</div><div class="pin-row-acts"><button type="button" data-pedit="${esc(p.id)}" title="Edit pin" aria-label="Edit ${esc(p.name)}">✏️</button></div></div>`;
+      }).join("");
+    }
+    el.innerHTML=h;
+    if($("pinDropCancel")) $("pinDropCancel").onclick=()=>setPinDropMode(false);
+    if($("pinClearFilt")) $("pinClearFilt").onclick=()=>{ filterColor=""; filterTag=""; filterQuery=""; $("pinSearch").value=""; renderFilters(); renderPinList(); render(); };
+    el.querySelectorAll(".pin-item").forEach(row=>row.onclick=()=>showSavedPinCard(row.dataset.pid, true));
+    el.querySelectorAll("[data-pedit]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); openModal({id:b.dataset.pedit}); });
+  }
+
+  $("pinsExport").onclick=()=>{
+    if(!pins.length){ toast("No saved pins to export yet"); return; }
+    const blob=new Blob([JSON.stringify({city:"Guangzhou", exportedAt:new Date().toISOString(), pins}, null, 2)], {type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="guangzhou-saved-pins.json"; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 1500);
+    toast(`Exported ${pins.length} saved pin${pins.length===1?"":"s"}`);
+  };
+  $("pinsImportBtn").onclick=()=>$("pinsImportFile").click();
+  $("pinsImportFile").addEventListener("change", e=>{
+    const f=e.target.files?.[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      try{
+        const data=JSON.parse(String(rd.result||""));
+        const arr=Array.isArray(data)?data:(Array.isArray(data.pins)?data.pins:null);
+        if(!arr) throw new Error("Invalid format");
+        const existingIds=new Set(pins.map(p=>p.id)); let added=0;
+        arr.forEach(p=>{
+          if(!p||typeof p.lat!=="number"||typeof p.lng!=="number"||!p.name) return;
+          const id=String(p.id||("p_"+Date.now()+"_"+Math.random().toString(36).slice(2,6)));
+          if(existingIds.has(id)) return; existingIds.add(id);
+          pins.push({id, name:String(p.name).slice(0,80), lng:p.lng, lat:p.lat, color:FLAG_COLORS.some(c=>c.hex===p.color)?p.color:FLAG_COLORS[0].hex, tags:Array.isArray(p.tags)?[...new Set(p.tags.map(t=>String(t).trim()).filter(Boolean))].slice(0,12):[], note:String(p.note||"").slice(0,2000), createdAt:p.createdAt||Date.now(), updatedAt:p.updatedAt||Date.now()});
+          added++;
+        });
+        savePins(); toast(`Imported ${added} pin${added===1?"":"s"}`);
+      }catch(_){ toast("Could not import JSON file"); }
+      e.target.value="";
+    };
+    rd.readAsText(f);
+  });
+
+  function showSavedPinCard(id, doFly){
+    const p=pins.find(x=>x.id===id); if(!p) return;
+    clearSel(); selPinId=p.id;
+    if(!showPins){ showPins=true; $("lPins").classList.remove("off"); }
+    const dObj=findDistrict(p.lng, p.lat);
+    const nearSt=Object.values(ST).map(st=>({st, km:hk(p.lng,p.lat,st.lng,st.lat)})).sort((a,b)=>a.km-b.km).slice(0,2);
+    const cObj=FLAG_COLORS.find(c=>c.hex===p.color)||FLAG_COLORS[0];
+    const tagsHtml=p.tags.length?`<div class="pin-tags" style="margin-top:6px">${p.tags.map(t=>`<span class="pin-tag">${esc(t)}</span>`).join("")}</div>`:"";
+    const nearHtml=nearSt.length&&nearSt[0].km<12?`<div class="near-list">${nearSt.map(({st,km})=>{
+      const pills=st.lines.slice(0,3).map(l=>`<span style="background:${l.c};color:#fff;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px;margin-left:3px">${esc(l.n.replace("号线",""))}</span>`).join("");
+      const distTxt=km<1?`${Math.round(km*1000)} m · ~${Math.max(1,Math.round(km*14))} min walk`:`${km.toFixed(1)} km`;
+      return `<div class="near-row" data-spst="${esc(st.cn)}"><div><b>${esc(st.cn)}</b> <span style="color:#4a5763">${esc(st.py)}</span>${pills}</div><span style="font-weight:700;color:${p.color};white-space:nowrap">${distTxt}</span></div>`;
+    }).join("")}</div>`:"";
+    const extraBtns=`<button type="button" class="act" id="spEditBtn">✏️ Edit</button><button type="button" class="act" id="spCopyBtn">📋 Copy coords</button><button type="button" class="act danger" id="spDelBtn">🗑️ Delete</button>`;
+    openCard(
+      `<span class="tg" style="background:${p.color}">⚑ Saved Pin · ${esc(cObj.name)}</span>${distPill(p.lng,p.lat)}`+
+      `<h2>${esc(p.name)}</h2>`+
+      `<div class="cn">${dObj?esc(dObj.en)+" ("+esc(dObj.cn)+") · ":""}${p.lat.toFixed(5)}° N, ${p.lng.toFixed(5)}° E</div>`+
+      tagsHtml+(p.note?`<div class="pin-note-box" style="border-left-color:${p.color}">${esc(p.note)}</div>`:`<div class="body" style="color:#5f6b76;font-style:italic">No note added yet.</div>`)+
+      nearHtml+actionBar(p.name, p.lng, p.lat, extraBtns, true)
+    );
+    $("cb").querySelectorAll("[data-spst]").forEach(el=>el.onclick=()=>openStation(ST[el.dataset.spst],true));
+    $("spEditBtn").onclick=()=>openModal({id:p.id});
+    $("spCopyBtn").onclick=()=>{ const txt=`${p.name} (${p.lat.toFixed(5)}, ${p.lng.toFixed(5)})`; if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>toast("Copied coords")); else toast(txt); };
+    $("spDelBtn").onclick=ev=>{ const b=ev.currentTarget; if(!b.dataset.confirm){ b.dataset.confirm="1"; b.textContent="Confirm delete?"; return; } pins=pins.filter(x=>x.id!==p.id); selPinId=null; closeCard(); savePins(); toast("Saved pin deleted"); };
+    renderPinList();
+    if(doFly) flyTo(p.lng, p.lat, Math.max(zoom, 13.8)); else render();
+  }
+
+  const _origClearSel=clearSel; clearSel=function(){ selPinId=null; _origClearSel(); };
+  const _origCloseCard=closeCard; closeCard=function(){ selPinId=null; _origCloseCard(); if(pinsOpen) renderPinList(); };
+
+  function drawSavedPins(){
+    const g=$("pinsG"); if(!g) return;
+    if(!showPins||!pins.length){ g.innerHTML=""; return; }
+    const visible=pinsOpen?getFilteredPins():pins; let s=""; const placed=[];
+    visible.forEach(p=>{
+      const [x,y]=toScreen(p.lng,p.lat); if(x<-40||y<-40||x>W()+40||y>H()+40) return;
+      const on=selPinId===p.id, sc=on?1.24:1.0;
+      s+=`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${sc})">`;
+      if(on) s+=`<circle r="11" fill="${p.color}" opacity=".22"/><circle r="15" fill="none" stroke="${p.color}" stroke-width="2" opacity=".7"/>`;
+      s+=`<circle cx="0" cy="0" r="4" fill="${p.color}" stroke="#fff" stroke-width="2"/><path d="M0,0 L0,-27" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M0,0 L0,-27" stroke="#1b2631" stroke-width="2.4" stroke-linecap="round"/><path d="M0,-27 L20,-21.5 L0,-14 Z" fill="${p.color}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>`;
+      const lbl=p.name.length>24?p.name.slice(0,23)+"…":p.name;
+      if(zoom>=10.0||on||pins.length<=12){
+        let lx=x+14*sc, ly=y-2*sc;
+        for(const prev of placed) if(Math.abs(lx-prev[0])<145&&Math.abs(ly-prev[1])<16) ly=ly<prev[1]?prev[1]-18:prev[1]+18;
+        placed.push([lx,ly]);
+        s+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="${on?12.5:11.5}" font-weight="800" fill="${p.color}" stroke="#fff" stroke-width="3.8" paint-order="stroke">${esc(lbl)}</text>`;
+        if(on&&p.tags.length) s+=`<text x="${lx.toFixed(1)}" y="${(ly+13*sc).toFixed(1)}" font-size="10.5" font-weight="700" fill="#4a5568" stroke="#fff" stroke-width="3.2" paint-order="stroke">${esc(p.tags.slice(0,2).join(" · "))}</text>`;
+      }
+    });
+    g.innerHTML=s;
+  }
+  const _origDrawOverlay=drawOverlay; drawOverlay=function(){ _origDrawOverlay(); drawSavedPins(); };
+
+  window._pinsHandleTap=function(sx,sy){
+    if(pinDropMode){
+      const [lng,lat]=fromScreen(sx,sy); const wasRepick=repickPending; setPinDropMode(false);
+      if(wasRepick){ draft.lng=lng; draft.lat=lat; updateModalCoordText(); if(!pinModal.open) pinModal.showModal(); }
+      else openModal({lng,lat,name:""});
+      return true;
+    }
+    if(showPins&&pins.length){
+      const visible=pinsOpen?getFilteredPins():pins; let hit=null, bd=24;
+      for(const p of visible){ const [x,y]=toScreen(p.lng,p.lat); const d=Math.min(Math.hypot(sx-(x+6),sy-(y-15)),Math.hypot(sx-x,sy-y)); if(d<bd){ bd=d; hit=p; } }
+      if(hit){ showSavedPinCard(hit.id, false); return true; }
+    }
+    return false;
+  };
+  loadPins(); updateCounts();
+  window._GUANGZHOU_PINS={
+    openModal, setOpen:setPinsOpen, setPinDropMode, showSavedPinCard,
+    handleEscape:()=>{ if(pinDropMode){ setPinDropMode(false); return true; } if(pinsOpen){ setPinsOpen(false); return true; } return false; },
+    getPins:()=>pins,
+    getSearchItems:()=>pins.map(p=>({_pin:true, q:(p.name+" "+p.note+" "+p.tags.join(" ")+" saved pin flag").toLowerCase(), t:p.name, s:(p.tags.length?p.tags.slice(0,2).join(" · ")+" · ":"")+(p.note?p.note.slice(0,40):"Saved pin"), c:p.color, b:"⚑ Pin", fn:()=>showSavedPinCard(p.id,true)}))
+  };
+})();
+
 fit();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b2631"/>
+      <stop offset="100%" stop-color="#273746"/>
+    </linearGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e74c3c"/>
+      <stop offset="100%" stop-color="#b02a1e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Subtle map grid lines -->
+  <g stroke="rgba(255,255,255,0.08)" stroke-width="4" fill="none">
+    <path d="M96,0 V512 M200,0 V512 M312,0 V512 M416,0 V512"/>
+    <path d="M0,112 H512 M0,216 H512 M0,320 H512 M0,424 H512"/>
+  </g>
+  <!-- Stylized metro lines -->
+  <path d="M56,368 L172,252 L344,252 L456,140" fill="none" stroke="#38bdf8" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72,156 L186,270 L186,432" fill="none" stroke="#4ade80" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M312,72 L312,332 L436,416" fill="none" stroke="#f59e0b" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Interchange station rings -->
+  <circle cx="186" cy="252" r="18" fill="#fff" stroke="#1b2631" stroke-width="7"/>
+  <circle cx="312" cy="252" r="18" fill="#fff" stroke="#1b2631" stroke-width="7"/>
+  <!-- Bold crimson pin + pennant highlight -->
+  <g transform="translate(256, 250)">
+    <ellipse cx="0" cy="48" rx="44" ry="14" fill="rgba(0,0,0,0.34)"/>
+    <path d="M0,44 C-32,-18 -84,-48 -84,-106 A84,84 0 1 1 84,-106 C84,-48 32,-18 0,44 Z" fill="url(#pin)" stroke="#ffffff" stroke-width="14" stroke-linejoin="round"/>
+    <circle cx="0" cy="-106" r="30" fill="#ffffff"/>
+  </g>
+</svg>

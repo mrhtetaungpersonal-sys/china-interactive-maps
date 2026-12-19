@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1b2631">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="China Maps">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <title>China Interactive Maps — Suzhou · Shanghai · Guangzhou · Hangzhou</title>
 <style>
 :root{
@@ -20,7 +26,9 @@
   --border-light:rgba(27,38,49,.11);
   --border-dark:rgba(238,242,246,.13);
   --accent-light:#c0392b;
-  --accent-dark:#f06553;
+  --accent-dark:#f47067;
+  --ok-light:#188038;
+  --ok-dark:#56d364;
   --shadow-light:0 6px 24px rgba(15,23,42,.08);
   --shadow-dark:0 8px 28px rgba(0,0,0,.38);
 
@@ -31,6 +39,7 @@
   --muted:var(--muted-light);
   --border:var(--border-light);
   --accent:var(--accent-light);
+  --ok:var(--ok-light);
   --shadow:var(--shadow-light);
 
   color-scheme:light dark;
@@ -44,6 +53,7 @@
     --muted:var(--muted-dark);
     --border:var(--border-dark);
     --accent:var(--accent-dark);
+    --ok:var(--ok-dark);
     --shadow:var(--shadow-dark);
   }
 }
@@ -56,6 +66,7 @@
     --muted:light-dark(var(--muted-light),var(--muted-dark));
     --border:light-dark(var(--border-light),var(--border-dark));
     --accent:light-dark(var(--accent-light),var(--accent-dark));
+    --ok:light-dark(var(--ok-light),var(--ok-dark));
     --shadow:light-dark(var(--shadow-light),var(--shadow-dark));
   }
 }
@@ -74,11 +85,11 @@ body{
 .wrap{
   max-width:1040px;
   margin:0 auto;
-  padding:clamp(28px,5vw,56px) clamp(16px,4vw,28px) 48px;
+  padding:clamp(24px,4.5vw,48px) clamp(16px,4vw,28px) 48px;
 }
 
 .hero{
-  margin-bottom:clamp(24px,4vw,38px);
+  margin-bottom:clamp(20px,3.5vw,32px);
 }
 .eyebrow{
   display:inline-flex;
@@ -95,15 +106,15 @@ body{
 }
 .hero h1{
   margin:12px 0 8px;
-  font-size:clamp(28px,4.5vw,42px);
+  font-size:clamp(28px,4.5vw,40px);
   font-weight:850;
   letter-spacing:-.03em;
   line-height:1.12;
 }
 .hero p{
   margin:0;
-  max-width:64ch;
-  font-size:15.5px;
+  max-width:66ch;
+  font-size:15px;
   color:var(--muted);
 }
 
@@ -241,8 +252,118 @@ body{
   border-top:1px solid var(--border);
 }
 
+/* Offline PWA & Tile Downloader Card */
+.offline-card{
+  margin-top:22px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:20px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.off-hd{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 12px;
+}
+.off-hd h2{
+  margin:0;
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+.off-status{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:999px;
+  background:color-mix(in srgb,var(--ok) 14%,transparent);
+  color:var(--ok);
+}
+.off-desc{
+  margin:0;
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.5;
+}
+.off-desc b{color:var(--ink)}
+.off-btns{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.off-btn{
+  border:1px solid var(--border);
+  background:var(--surface-soft);
+  color:var(--ink);
+  border-radius:11px;
+  padding:8px 13px;
+  font:inherit;
+  font-size:12.5px;
+  font-weight:700;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:transform .1s,border-color .15s,background .15s;
+}
+.off-btn:hover:not(:disabled){
+  border-color:var(--accent);
+  transform:translateY(-1px);
+}
+.off-btn.pri{
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+}
+.off-btn.danger{
+  color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 10%,transparent);
+}
+.off-btn:disabled{opacity:.55;cursor:wait}
+.off-prog{
+  display:none;
+  flex-direction:column;
+  gap:6px;
+  padding:10px 12px;
+  border-radius:12px;
+  background:var(--surface-soft);
+}
+.off-prog.show{display:flex}
+.off-prog-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12.5px;
+  font-weight:700;
+}
+.off-prog progress{
+  width:100%;
+  height:8px;
+  accent-color:var(--accent);
+}
+.off-cancel{
+  border:none;
+  background:transparent;
+  color:var(--accent);
+  font:inherit;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  padding:2px 6px;
+}
+
 .site-ft{
-  margin-top:34px;
+  margin-top:26px;
   padding-top:16px;
   border-top:1px solid var(--border);
   display:flex;
@@ -261,9 +382,9 @@ body{
 <body>
 <main class="wrap">
   <header class="hero">
-    <span class="eyebrow">🗺️ Interactive Transit &amp; City Maps</span>
+    <span class="eyebrow">🗺️ Offline-Ready Transit &amp; City Maps</span>
     <h1>China Interactive Maps</h1>
-    <p>Standalone interactive city maps with Metro, Bus, Ferry, districts, landmarks, sourcing hubs, transit directions, and browser-saved custom pins. Switch basemaps anytime (Esri Light / Street / Satellite / 高德 Amap).</p>
+    <p>All 4 city maps open cleanly in Light mode with City Boundary, Metro, and Saved Pins (notes, tags &amp; 8 flag colors). Switch basemaps anytime (Esri Light / Street / Satellite / 高德 Amap) or install to your iPhone Home Screen for offline use.</p>
   </header>
 
   <section class="grid" aria-label="Available city maps">
@@ -276,7 +397,7 @@ body{
           </div>
           <div class="city-badge" aria-hidden="true">🏮</div>
         </header>
-        <p>Default Light mode with City Boundary, Metro network, Saved Pins (notes, tags &amp; 8 flag colors), SKEMA campus distance rings at 99 Ren’ai Road, pre-pinned Jan 4 Orientation &amp; Jan 5 Medical Exam meeting point, and Metro + Bus Directions.</p>
+        <p>Default Light mode with City Boundary, Metro network, Saved Pins, SKEMA campus &amp; distance rings at 99 Ren’ai Road, pre-pinned Jan 4 Orientation &amp; Jan 5 Medical Exam meeting point, and Metro + Bus Directions.</p>
         <footer>
           <div class="pills">
             <span class="pill hi">📌 Saved Pins</span>
@@ -298,7 +419,7 @@ body{
           </div>
           <div class="city-badge" aria-hidden="true">🏙️</div>
         </header>
-        <p>Default Light mode with City Boundary, all Metro + Maglev + Airport Link lines, Huangpu &amp; Chongming ferries, Saved Pins (notes, tags &amp; flag colors), unified EN/中文 search, directory, and multimodal Transit Directions.</p>
+        <p>Default Light mode with City Boundary, all Metro + Maglev + Airport Link lines, Huangpu &amp; Chongming ferries, Saved Pins (notes, tags &amp; flag colors), EN/中文 search, directory, and multimodal Transit Directions.</p>
         <footer>
           <div class="pills">
             <span class="pill hi">📌 Saved Pins</span>
@@ -320,12 +441,12 @@ body{
           </div>
           <div class="city-badge" aria-hidden="true">🗼</div>
         </header>
-        <p>Interactive Guangzhou transit and sourcing map covering Metro lines, Pearl River water buses, 11 districts, Canton Fair &amp; wholesale clusters, transit hubs, landmarks, and Drop My Pin with distance rings.</p>
+        <p>Default Light mode with City Boundary, Metro + APM + tram lines, Saved Pins (notes, tags &amp; 8 flag colors), 49 wholesale &amp; Canton Fair sourcing hubs, Pearl River water buses, and EN/中文 search.</p>
         <footer>
           <div class="pills">
+            <span class="pill hi">📌 Saved Pins</span>
             <span class="pill">Ⓜ Metro</span>
-            <span class="pill">📦 Wholesale Hubs</span>
-            <span class="pill">📍 Drop Pin</span>
+            <span class="pill">📦 49 Sourcing Hubs</span>
             <span class="pill">🔍 EN/中文 Search</span>
           </div>
           <div class="open-cta"><span>Open Guangzhou Map</span><span aria-hidden="true">→</span></div>
@@ -338,17 +459,17 @@ body{
         <header>
           <div class="city-title">
             <h2>Hangzhou<span class="cn">杭州市</span></h2>
-            <div class="city-sub">West Lake · 10 Districts · Silk &amp; Tea Markets</div>
+            <div class="city-sub">West Lake · 13 Districts · Sijiqing &amp; AI Hubs</div>
           </div>
           <div class="city-badge" aria-hidden="true">🌿</div>
         </header>
-        <p>Interactive Hangzhou city map with Metro &amp; intercity rail, West Lake scenic spots, Grand Canal &amp; Qiantang River, 10 districts, Sijiqing &amp; silk/tea sourcing areas, and Drop My Pin with distance rings.</p>
+        <p>Default Light mode with City Boundary, Metro &amp; intercity rail, Saved Pins (notes, tags &amp; 8 flag colors), West Lake scenic spots, Sijiqing &amp; silk/tea markets, food spots, and High-Tech/AI hubs.</p>
         <footer>
           <div class="pills">
+            <span class="pill hi">📌 Saved Pins</span>
             <span class="pill">Ⓜ Metro</span>
             <span class="pill">🏞️ West Lake</span>
-            <span class="pill">📍 Drop Pin</span>
-            <span class="pill">🔍 EN/中文 Search</span>
+            <span class="pill">🤖 Tech &amp; Sourcing</span>
           </div>
           <div class="open-cta"><span>Open Hangzhou Map</span><span aria-hidden="true">→</span></div>
         </footer>
@@ -356,10 +477,198 @@ body{
     </a>
   </section>
 
+  <section class="offline-card" aria-label="Offline use on iPhone">
+    <div class="off-hd">
+      <h2>📱 Offline Use on iPhone</h2>
+      <span class="off-status" id="offStatus">⏳ Checking offline cache…</span>
+    </div>
+    <p class="off-desc">
+      <b>Step 1:</b> Open this page in <b>Safari</b> on your iPhone, tap <b>Share (↑) → Add to Home Screen</b>. All 4 maps, Metro/Bus networks, Directions, and Saved Pins work automatically offline.<br>
+      <b>Step 2 (optional):</b> While on Wi-Fi, tap below to pre-download <b>Light</b> basemap tiles so background streets &amp; lakes also load in Airplane Mode (~2–3 MB per city). Any other tiles you browse are cached automatically too.
+    </p>
+    <div class="off-btns">
+      <button type="button" class="off-btn pri" data-dl="suzhou">⬇️ Suzhou Tiles (233)</button>
+      <button type="button" class="off-btn" data-dl="shanghai">⬇️ Shanghai Tiles (237)</button>
+      <button type="button" class="off-btn" data-dl="guangzhou">⬇️ Guangzhou Tiles (159)</button>
+      <button type="button" class="off-btn" data-dl="hangzhou">⬇️ Hangzhou Tiles (153)</button>
+      <button type="button" class="off-btn" data-dl="all">⬇️ Download All 4 Cities</button>
+      <button type="button" class="off-btn danger" id="clearTiles">🗑 Clear Tile Cache</button>
+    </div>
+    <div class="off-prog" id="offProg" role="status" aria-live="polite">
+      <div class="off-prog-row">
+        <span id="offProgTxt">Downloading tiles…</span>
+        <button type="button" class="off-cancel" id="offCancel">Cancel</button>
+      </div>
+      <progress id="offProgBar" value="0" max="100"></progress>
+    </div>
+  </section>
+
   <footer class="site-ft">
     <span>Saved pins are stored privately in your browser’s <code>localStorage</code> and can be exported/imported as JSON.</span>
-    <span>Hosted on GitHub Pages</span>
+    <span>Tap 🗺️ on any map to return here</span>
   </footer>
 </main>
+
+<script>
+(function(){
+  const TILE_CACHE = "china-maps-tiles-v1";
+  const LIGHT_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+  const CITY_BOXES = {
+    suzhou: [
+      [8, 11, 120.20, 30.80, 121.25, 31.95],
+      [12, 13, 120.48, 31.18, 120.82, 31.42],
+      [14, 14, 120.57, 31.24, 120.77, 31.35]
+    ],
+    shanghai: [
+      [8, 10, 120.85, 30.68, 122.12, 31.88],
+      [11, 12, 121.05, 30.85, 121.95, 31.48],
+      [13, 13, 121.28, 31.10, 121.66, 31.35]
+    ],
+    guangzhou: [
+      [8, 10, 112.90, 22.55, 114.05, 23.95],
+      [11, 12, 113.10, 22.90, 113.65, 23.45],
+      [13, 13, 113.18, 23.04, 113.45, 23.22]
+    ],
+    hangzhou: [
+      [8, 10, 118.80, 29.20, 120.75, 30.55],
+      [11, 12, 119.90, 30.08, 120.45, 30.42],
+      [13, 13, 119.98, 30.16, 120.32, 30.34]
+    ]
+  };
+
+  const $ = id => document.getElementById(id);
+  const statusEl = $("offStatus");
+  const progEl = $("offProg");
+  const progTxt = $("offProgTxt");
+  const progBar = $("offProgBar");
+  const dlBtns = [...document.querySelectorAll("[data-dl]")];
+  let cancelled = false;
+  let swReady = false;
+
+  const lon2x = (lng, z) => Math.floor((lng + 180) / 360 * (2 ** z));
+  const lat2y = (lat, z) => {
+    const s = Math.sin(lat * Math.PI / 180);
+    return Math.floor((0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * (2 ** z));
+  };
+
+  function buildTileUrls(cityKey){
+    const keys = cityKey === "all" ? Object.keys(CITY_BOXES) : [cityKey];
+    const seen = new Set();
+    for(const k of keys){
+      for(const [z0, z1, minLng, minLat, maxLng, maxLat] of CITY_BOXES[k]){
+        for(let z = z0; z <= z1; z++){
+          const x0 = lon2x(minLng, z), x1 = lon2x(maxLng, z);
+          const y0 = lat2y(maxLat, z), y1 = lat2y(minLat, z);
+          for(let x = x0; x <= x1; x++){
+            for(let y = y0; y <= y1; y++){
+              seen.add(LIGHT_URL.replace("{z}", z).replace("{y}", y).replace("{x}", x));
+            }
+          }
+        }
+      }
+    }
+    return [...seen];
+  }
+
+  async function refreshStatus(){
+    let tileCount = 0;
+    if("caches" in window){
+      try{
+        const c = await caches.open(TILE_CACHE);
+        tileCount = (await c.keys()).length;
+      }catch(_){}
+    }
+    const online = navigator.onLine;
+    if(!("serviceWorker" in navigator)){
+      statusEl.textContent = "Offline caching unavailable in this browser";
+      return;
+    }
+    if(!online){
+      statusEl.textContent = `✈️ Offline mode · ${tileCount} tiles cached`;
+    }else if(swReady){
+      statusEl.textContent = tileCount ? `✅ Offline ready · ${tileCount} tiles cached` : "✅ All 4 maps cached offline";
+    }else{
+      statusEl.textContent = "⏳ Preparing offline cache…";
+    }
+  }
+
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .then(() => navigator.serviceWorker.ready)
+      .then(() => { swReady = true; refreshStatus(); })
+      .catch(() => { statusEl.textContent = "Serve over HTTPS for offline caching"; });
+  }else{
+    refreshStatus();
+  }
+  addEventListener("online", refreshStatus);
+  addEventListener("offline", refreshStatus);
+
+  async function downloadCity(cityKey){
+    if(!("caches" in window)){
+      alert("Offline Cache Storage is not available in this browser context.");
+      return;
+    }
+    const urls = buildTileUrls(cityKey);
+    const label = cityKey === "all" ? "All 4 cities" : cityKey[0].toUpperCase() + cityKey.slice(1);
+    cancelled = false;
+    dlBtns.forEach(b => b.disabled = true);
+    $("clearTiles").disabled = true;
+    progEl.classList.add("show");
+    progBar.max = urls.length;
+    progBar.value = 0;
+    progTxt.textContent = `Downloading ${label} Light tiles: 0 / ${urls.length}…`;
+
+    const cache = await caches.open(TILE_CACHE);
+    let done = 0, skipped = 0, failed = 0, idx = 0;
+    const CONCURRENCY = 6;
+
+    async function worker(){
+      while(idx < urls.length && !cancelled){
+        const url = urls[idx++];
+        try{
+          const hit = await cache.match(url);
+          if(hit){
+            skipped++;
+          }else{
+            const res = await fetch(url, { mode: "no-cors" });
+            if(res && (res.ok || res.type === "opaque")){
+              await cache.put(url, res);
+            }else{
+              failed++;
+            }
+          }
+        }catch(_){
+          failed++;
+        }
+        done++;
+        progBar.value = done;
+        progTxt.textContent = `Downloading ${label} Light tiles: ${done} / ${urls.length}` + (skipped ? ` (${skipped} already cached)` : "");
+      }
+    }
+
+    await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+
+    dlBtns.forEach(b => b.disabled = false);
+    $("clearTiles").disabled = false;
+    if(cancelled){
+      progTxt.textContent = `Cancelled after ${done} / ${urls.length} tiles.`;
+    }else if(failed > 0){
+      progTxt.textContent = `Finished ${label}: ${done - failed} cached, ${failed} could not be fetched.`;
+    }else{
+      progTxt.textContent = `✅ ${label} Light tiles ready for Airplane Mode (${done} tiles)!`;
+    }
+    await refreshStatus();
+  }
+
+  dlBtns.forEach(b => b.onclick = () => downloadCity(b.dataset.dl));
+  $("offCancel").onclick = () => { cancelled = true; };
+  $("clearTiles").onclick = async () => {
+    if(!("caches" in window)) return;
+    await caches.delete(TILE_CACHE);
+    progEl.classList.remove("show");
+    await refreshStatus();
+  };
+})();
+</script>
 </body>
 </html>
