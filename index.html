@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>China Interactive Maps — Suzhou · Shanghai · Guangzhou · Hangzhou</title>
+<style>
+:root{
+  --bg-light:#f5f3ee;
+  --bg-dark:#12161b;
+  --surface-light:#ffffff;
+  --surface-dark:#1a212a;
+  --surface-soft-light:#f1ede4;
+  --surface-soft-dark:#242e3a;
+  --ink-light:#1b2631;
+  --ink-dark:#eef2f6;
+  --muted-light:#5a6672;
+  --muted-dark:#9aa7b4;
+  --border-light:rgba(27,38,49,.11);
+  --border-dark:rgba(238,242,246,.13);
+  --accent-light:#c0392b;
+  --accent-dark:#f06553;
+  --shadow-light:0 6px 24px rgba(15,23,42,.08);
+  --shadow-dark:0 8px 28px rgba(0,0,0,.38);
+
+  --bg:var(--bg-light);
+  --surface:var(--surface-light);
+  --surface-soft:var(--surface-soft-light);
+  --ink:var(--ink-light);
+  --muted:var(--muted-light);
+  --border:var(--border-light);
+  --accent:var(--accent-light);
+  --shadow:var(--shadow-light);
+
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:var(--bg-dark);
+    --surface:var(--surface-dark);
+    --surface-soft:var(--surface-soft-dark);
+    --ink:var(--ink-dark);
+    --muted:var(--muted-dark);
+    --border:var(--border-dark);
+    --accent:var(--accent-dark);
+    --shadow:var(--shadow-dark);
+  }
+}
+@supports (color:light-dark(white,black)){
+  :root{
+    --bg:light-dark(var(--bg-light),var(--bg-dark));
+    --surface:light-dark(var(--surface-light),var(--surface-dark));
+    --surface-soft:light-dark(var(--surface-soft-light),var(--surface-soft-dark));
+    --ink:light-dark(var(--ink-light),var(--ink-dark));
+    --muted:light-dark(var(--muted-light),var(--muted-dark));
+    --border:light-dark(var(--border-light),var(--border-dark));
+    --accent:light-dark(var(--accent-light),var(--accent-dark));
+    --shadow:light-dark(var(--shadow-light),var(--shadow-dark));
+  }
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100svh;
+  font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{
+  max-width:1040px;
+  margin:0 auto;
+  padding:clamp(28px,5vw,56px) clamp(16px,4vw,28px) 48px;
+}
+
+.hero{
+  margin-bottom:clamp(24px,4vw,38px);
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 11%,transparent);
+  padding:5px 11px;
+  border-radius:999px;
+}
+.hero h1{
+  margin:12px 0 8px;
+  font-size:clamp(28px,4.5vw,42px);
+  font-weight:850;
+  letter-spacing:-.03em;
+  line-height:1.12;
+}
+.hero p{
+  margin:0;
+  max-width:64ch;
+  font-size:15.5px;
+  color:var(--muted);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));
+  gap:18px;
+}
+
+.city-suzhou{--city-accent:#c0392b}
+.city-shanghai{--city-accent:#1a73e8}
+.city-guangzhou{--city-accent:#00838f}
+.city-hangzhou{--city-accent:#188038}
+@media (prefers-color-scheme:dark){
+  .city-suzhou{--city-accent:#f47067}
+  .city-shanghai{--city-accent:#6cb6ff}
+  .city-guangzhou{--city-accent:#39c5cf}
+  .city-hangzhou{--city-accent:#56d364}
+}
+@supports (color:light-dark(white,black)){
+  .city-suzhou{--city-accent:light-dark(#c0392b,#f47067)}
+  .city-shanghai{--city-accent:light-dark(#1a73e8,#6cb6ff)}
+  .city-guangzhou{--city-accent:light-dark(#00838f,#39c5cf)}
+  .city-hangzhou{--city-accent:light-dark(#188038,#56d364)}
+}
+
+.card-link{
+  display:grid;
+  grid-row:span 3;
+  grid-template-rows:subgrid;
+  text-decoration:none;
+  color:inherit;
+  border-radius:20px;
+  outline-offset:3px;
+}
+.card-link:focus-visible{
+  outline:2.5px solid var(--accent);
+}
+
+.card{
+  container-type:inline-size;
+  display:grid;
+  grid-row:span 3;
+  grid-template-rows:subgrid;
+  gap:12px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:20px 20px 18px;
+  box-shadow:var(--shadow);
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.card-link:hover .card{
+  transform:translateY(-3px);
+  border-color:var(--city-accent,var(--accent));
+  box-shadow:0 12px 30px rgba(15,23,42,.15);
+}
+
+.card > header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+.city-title h2{
+  margin:0;
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  line-height:1.2;
+}
+.city-title .cn{
+  display:inline-block;
+  margin-left:6px;
+  font-size:16px;
+  font-weight:700;
+  color:var(--city-accent,var(--accent));
+}
+.city-sub{
+  margin:3px 0 0;
+  font-size:12.5px;
+  color:var(--muted);
+  font-weight:600;
+}
+.city-badge{
+  flex:none;
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  font-size:19px;
+  background:color-mix(in srgb,var(--city-accent,var(--accent)) 13%,transparent);
+  color:var(--city-accent,var(--accent));
+}
+
+.card > p{
+  margin:0;
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.52;
+}
+
+.card > footer{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-self:end;
+}
+.pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.pill{
+  font-size:11.5px;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:999px;
+  background:var(--surface-soft);
+  color:var(--ink);
+}
+.pill.hi{
+  background:color-mix(in srgb,var(--city-accent,var(--accent)) 14%,transparent);
+  color:var(--city-accent,var(--accent));
+}
+.open-cta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:13.5px;
+  font-weight:800;
+  color:var(--city-accent,var(--accent));
+  padding-top:10px;
+  border-top:1px solid var(--border);
+}
+
+.site-ft{
+  margin-top:34px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:8px 16px;
+  font-size:12.5px;
+  color:var(--muted);
+}
+
+@container (max-width:270px){
+  .city-badge{display:none}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <span class="eyebrow">🗺️ Interactive Transit &amp; City Maps</span>
+    <h1>China Interactive Maps</h1>
+    <p>Standalone interactive city maps with Metro, Bus, Ferry, districts, landmarks, sourcing hubs, transit directions, and browser-saved custom pins. Switch basemaps anytime (Esri Light / Street / Satellite / 高德 Amap).</p>
+  </header>
+
+  <section class="grid" aria-label="Available city maps">
+    <a class="card-link city-suzhou" href="./suzhou/">
+      <article class="card">
+        <header>
+          <div class="city-title">
+            <h2>Suzhou<span class="cn">苏州市</span></h2>
+            <div class="city-sub">SKEMA Campus · Dushu Lake SIP · Gardens</div>
+          </div>
+          <div class="city-badge" aria-hidden="true">🏮</div>
+        </header>
+        <p>Default Light mode with City Boundary, Metro network, Saved Pins (notes, tags &amp; 8 flag colors), SKEMA campus distance rings at 99 Ren’ai Road, pre-pinned Jan 4 Orientation &amp; Jan 5 Medical Exam meeting point, and Metro + Bus Directions.</p>
+        <footer>
+          <div class="pills">
+            <span class="pill hi">📌 Saved Pins</span>
+            <span class="pill hi">🧭 Directions</span>
+            <span class="pill">🎓 SKEMA Rings</span>
+            <span class="pill">Ⓜ Metro &amp; Bus</span>
+          </div>
+          <div class="open-cta"><span>Open Suzhou Map</span><span aria-hidden="true">→</span></div>
+        </footer>
+      </article>
+    </a>
+
+    <a class="card-link city-shanghai" href="./shanghai/">
+      <article class="card">
+        <header>
+          <div class="city-title">
+            <h2>Shanghai<span class="cn">上海市</span></h2>
+            <div class="city-sub">Puxi &amp; Pudong · 16 Districts · Maglev &amp; Ferries</div>
+          </div>
+          <div class="city-badge" aria-hidden="true">🏙️</div>
+        </header>
+        <p>Default Light mode with City Boundary, all Metro + Maglev + Airport Link lines, Huangpu &amp; Chongming ferries, Saved Pins (notes, tags &amp; flag colors), unified EN/中文 search, directory, and multimodal Transit Directions.</p>
+        <footer>
+          <div class="pills">
+            <span class="pill hi">📌 Saved Pins</span>
+            <span class="pill hi">🧭 Directions</span>
+            <span class="pill">⛴ Ferries</span>
+            <span class="pill">🔍 EN/中文 Search</span>
+          </div>
+          <div class="open-cta"><span>Open Shanghai Map</span><span aria-hidden="true">→</span></div>
+        </footer>
+      </article>
+    </a>
+
+    <a class="card-link city-guangzhou" href="./guangzhou/">
+      <article class="card">
+        <header>
+          <div class="city-title">
+            <h2>Guangzhou<span class="cn">广州市</span></h2>
+            <div class="city-sub">11 Districts · Pearl River · Canton Fair &amp; Wholesale</div>
+          </div>
+          <div class="city-badge" aria-hidden="true">🗼</div>
+        </header>
+        <p>Interactive Guangzhou transit and sourcing map covering Metro lines, Pearl River water buses, 11 districts, Canton Fair &amp; wholesale clusters, transit hubs, landmarks, and Drop My Pin with distance rings.</p>
+        <footer>
+          <div class="pills">
+            <span class="pill">Ⓜ Metro</span>
+            <span class="pill">📦 Wholesale Hubs</span>
+            <span class="pill">📍 Drop Pin</span>
+            <span class="pill">🔍 EN/中文 Search</span>
+          </div>
+          <div class="open-cta"><span>Open Guangzhou Map</span><span aria-hidden="true">→</span></div>
+        </footer>
+      </article>
+    </a>
+
+    <a class="card-link city-hangzhou" href="./hangzhou/">
+      <article class="card">
+        <header>
+          <div class="city-title">
+            <h2>Hangzhou<span class="cn">杭州市</span></h2>
+            <div class="city-sub">West Lake · 10 Districts · Silk &amp; Tea Markets</div>
+          </div>
+          <div class="city-badge" aria-hidden="true">🌿</div>
+        </header>
+        <p>Interactive Hangzhou city map with Metro &amp; intercity rail, West Lake scenic spots, Grand Canal &amp; Qiantang River, 10 districts, Sijiqing &amp; silk/tea sourcing areas, and Drop My Pin with distance rings.</p>
+        <footer>
+          <div class="pills">
+            <span class="pill">Ⓜ Metro</span>
+            <span class="pill">🏞️ West Lake</span>
+            <span class="pill">📍 Drop Pin</span>
+            <span class="pill">🔍 EN/中文 Search</span>
+          </div>
+          <div class="open-cta"><span>Open Hangzhou Map</span><span aria-hidden="true">→</span></div>
+        </footer>
+      </article>
+    </a>
+  </section>
+
+  <footer class="site-ft">
+    <span>Saved pins are stored privately in your browser’s <code>localStorage</code> and can be exported/imported as JSON.</span>
+    <span>Hosted on GitHub Pages</span>
+  </footer>
+</main>
+</body>
+</html>
