@@ -1,4 +1,4 @@
-const APP_CACHE = "china-maps-app-v5";
+const APP_CACHE = "china-maps-app-v6";
 const TILE_CACHE = "china-maps-tiles-v1";
 const MAX_TILES = 3500;
 
